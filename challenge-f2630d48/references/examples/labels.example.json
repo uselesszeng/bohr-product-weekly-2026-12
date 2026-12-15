@@ -1,0 +1,142 @@
+{
+  "_example_note": "这是示例文件，仅用于说明 labels.json 的字段与取值形态，不是任何真实案例的结果。",
+  "schema": "g04-labels/1",
+  "case_id": "EXAMPLE-01",
+  "language_version": {
+    "required": "en",
+    "evidence": ["保持英文"],
+    "source": "task.md"
+  },
+  "image": {
+    "path": "/input/original.png",
+    "width": 1600,
+    "height": 1000,
+    "convert_note": null
+  },
+  "font_rules": {
+    "families": [],
+    "cjk_families": ["SimHei"],
+    "latin_families": ["Arial"],
+    "size_px": null,
+    "size_pt": null,
+    "min_size_px": null,
+    "min_size_pt": 6.0,
+    "color": [0, 0, 0],
+    "bold": null,
+    "italic": null,
+    "notes": ["英文使用 Arial，中文使用黑体；字号不小于 6 pt；文字颜色为黑色。"]
+  },
+  "capability_scope": {
+    "state": "allowed",
+    "evidence": [
+      {"key": "image_generation_model.available", "value": true, "state": "allowed"}
+    ]
+  },
+  "terms_mode": false,
+  "labels": [
+    {
+      "id": "L01",
+      "action": "replace",
+      "old_text": "MAPs",
+      "new_text": "MMPs",
+      "language": "en",
+      "hint": "图中坐标 (653, 347) 处的标签「MAPs」改为「MMPs」",
+      "source": "task.md#L7",
+      "locate": {
+        "method": "task_point+template",
+        "bbox": [612, 336, 694, 359],
+        "confidence": 1.0,
+        "matched_size_px": 31.59,
+        "score_margin": 0.5362,
+        "candidates": [
+          {"bbox": [612, 336, 694, 359], "score": 1.0, "size": 31.59, "level": 0, "refined": true}
+        ]
+      },
+      "provenance": {
+        "verified": true,
+        "source": "task.md",
+        "unverified_lines": [],
+        "evidence": "new_text 各行均出现在输入文件中"
+      },
+      "status": "planned",
+      "render": {
+        "font_family": null,
+        "font_size_px": null,
+        "color": null,
+        "align": "center",
+        "max_width": null,
+        "bold": null,
+        "italic": null,
+        "rotation": 0,
+        "anchor": "center",
+        "line_spacing": 1.25
+      },
+      "notes": ""
+    },
+    {
+      "id": "L02",
+      "action": "delete",
+      "old_text": "p < 0.05",
+      "new_text": "",
+      "language": "en",
+      "hint": "删除阈值标注「p < 0.05」",
+      "source": "task.md#L9",
+      "locate": {
+        "method": "template",
+        "bbox": [1245, 562, 1355, 596],
+        "confidence": 0.98,
+        "matched_size_px": 27.9,
+        "candidates": []
+      },
+      "provenance": {"verified": true, "source": "empty", "unverified_lines": []},
+      "status": "planned",
+      "render": {
+        "font_family": null,
+        "font_size_px": null,
+        "color": null,
+        "align": "center",
+        "max_width": null,
+        "bold": null,
+        "italic": null,
+        "rotation": 0,
+        "anchor": "center",
+        "line_spacing": 1.25
+      },
+      "notes": ""
+    },
+    {
+      "id": "L03",
+      "action": "replace",
+      "old_text": "Blank",
+      "new_text": "Blank control",
+      "language": "en",
+      "hint": "「Blank」改为「Blank control」",
+      "source": "task.md#L11",
+      "locate": {
+        "method": "needs_manual",
+        "bbox": null,
+        "confidence": 0.0,
+        "reason": "坐标、OCR、模板匹配均未定位到旧文本",
+        "candidates": []
+      },
+      "provenance": {"verified": true, "source": "task.md", "unverified_lines": []},
+      "status": "needs_manual",
+      "render": {
+        "font_family": null,
+        "font_size_px": null,
+        "color": null,
+        "align": "center",
+        "max_width": null,
+        "bold": null,
+        "italic": null,
+        "rotation": 0,
+        "anchor": "center",
+        "line_spacing": 1.25
+      },
+      "notes": "图中没有 Blank，该条保持未解决，不擦除任何像素"
+    }
+  ],
+  "unresolved": ["L03"],
+  "warnings": [],
+  "needs_agent_review": true
+}

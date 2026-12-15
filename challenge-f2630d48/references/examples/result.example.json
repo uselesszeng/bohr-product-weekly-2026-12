@@ -1,0 +1,99 @@
+{
+  "_example_note": "这是示例文件，仅用于说明 result.json 的字段与取值形态，不是任何真实案例的结果。",
+  "schema": "g04-result/1",
+  "case_id": "EXAMPLE-01",
+  "status": "partial",
+  "generated_at": "2026-12-14T10:00:00+0800",
+  "output_contract": {
+    "figure": {"type": "path", "required": true, "value": "figure.png"},
+    "labels_check": {"type": "path", "required": true, "value": "labels_check.json"}
+  },
+  "figure": "figure.png",
+  "labels_check": "labels_check.json",
+  "outputs": {
+    "figure": {
+      "contract_value": "figure.png",
+      "path": "/app/output/figure.png",
+      "exists": true,
+      "bytes": 123456,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "labels_check": {
+      "contract_value": "labels_check.json",
+      "path": "/app/output/labels_check.json",
+      "exists": true,
+      "bytes": 2345,
+      "sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+    }
+  },
+  "summary": {"total": 3, "rendered": 2, "verified": 2, "unresolved": 1, "all_pass": false},
+  "non_target_region": {
+    "checked": true,
+    "compared_pixels": 1600000,
+    "changed_pixels": 6304,
+    "changed_outside_targets": 0,
+    "pass": true,
+    "diff_mask": "/app/work/diff_mask.png"
+  },
+  "language_version": {
+    "required": "en",
+    "delivered": ["en"],
+    "matches": true,
+    "basis": ["保持英文"]
+  },
+  "sources": [
+    {"path": "/input/task.md", "use": "任务要求、替换文本、位置线索、语言版本"},
+    {"path": "/input/original.png", "use": "原图（唯一底图）"},
+    {"path": "/input/font_rules.json", "use": "字体要求"},
+    {"path": "/input/capability_scope.json", "use": "能力范围与生图模型策略"}
+  ],
+  "uncertainty": [
+    "未解决：L03（未渲染）",
+    "运行环境没有可用 OCR，标签核对只做了程序化模板回读（未做独立 OCR 回读）"
+  ],
+  "change_records": [
+    {
+      "element": "label:L01",
+      "location": [609, 336, 697, 359],
+      "before": "MAPs",
+      "after": "MMPs",
+      "action": "replace",
+      "basis": "task.md / terms.json 给定的准确文本",
+      "applied": true,
+      "strategy": "size_1.00_1line",
+      "font": "Arial",
+      "font_size_px": 31.59
+    },
+    {
+      "element": "label:L02",
+      "location": [1245, 562, 1355, 596],
+      "before": "p < 0.05",
+      "after": "",
+      "action": "delete",
+      "basis": "task.md / terms.json 给定的准确文本",
+      "applied": true,
+      "strategy": "delete_only",
+      "font": null,
+      "font_size_px": null
+    }
+  ],
+  "generation": {
+    "method": "programmatic_text_rendering",
+    "text_rendered_by": "Pillow ImageDraw（字体来自运行环境字体库）",
+    "erase_method": "局部墨迹检测 + 背景扩散填充（仅在目标包围盒内）",
+    "image_model_used": false,
+    "image_model_detail": "未调用生图模型：文字全部由程序渲染，擦除与合成在本地完成",
+    "capability_scope_image_model": "allowed",
+    "external_network": false
+  },
+  "environment": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "pillow": "13.0.0",
+    "matplotlib": "3.11.2",
+    "ocr": {"available": false, "engine": null, "reason": "no_ocr_module", "langs": []},
+    "fonts_total": 191,
+    "cjk_fonts": 11
+  },
+  "skill": {"name": "g04-text-fix-bilingual-typeset", "entry": "SKILL.md"}
+}
