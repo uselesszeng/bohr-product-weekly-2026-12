@@ -20,7 +20,7 @@
 
 | 题目 ID | 所属类别 | 公开链接 |
 | --- | --- | --- |
-| （待提交） | | |
+| `challenge-f2630d48` | 科研绘图（G 系列） | https://github.com/uselesszeng/bohr-product-weekly-2026-12/tree/main/challenge-f2630d48 |
 
 > 每提交一道题，就会在此表格登记一行，并新增对应的题目文件夹。
 
